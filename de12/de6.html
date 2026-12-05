@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Copilotを使ったバイブコーディングで制作した、目標に向かって楽しく貯蓄するアプリの紹介。">
+  <title>バイブコーディング｜貯蓄を旅に変えるアプリ</title>
+  <style>
+    :root {
+      --red: #c62835;
+      --red-dark: #941d2a;
+      --red-soft: #f9e9e8;
+      --ink: #292322;
+      --muted: #766d6a;
+      --cream: #fffaf6;
+      --line: #eadfdb;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 44px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(255,250,246,.94); }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+
+    nav { display: flex; gap: 26px; color: var(--muted); font-size: 12px; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--red); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 52px;
+      align-items: center;
+      padding: 74px 0 82px;
+    }
+
+    .eyebrow { color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .2em; }
+    h1 { margin: 15px 0 18px; font-size: clamp(38px, 6vw, 68px); line-height: 1.28; letter-spacing: .015em; }
+    h1 span { color: var(--red); }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid var(--red);
+      border-radius: 5px;
+      background: var(--red);
+      color: white;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .button:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); }
+    .button.outline { background: transparent; color: var(--red); }
+    .button.outline:hover { background: var(--red-soft); border-color: var(--red); }
+
+    .visual {
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid #efd9d3;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #fae8e4, #fff5ed 60%, #f8e9e2);
+    }
+
+    .visual::before, .visual::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid #e8c5bd;
+      border-radius: 50%;
+    }
+
+    .visual::after { width: 210px; height: 210px; }
+
+    .route {
+      position: absolute;
+      width: 78%;
+      height: 46%;
+      border-top: 2px dashed #d99b91;
+      border-radius: 50%;
+      transform: rotate(-18deg);
+    }
+
+    .plane {
+      position: absolute;
+      z-index: 2;
+      top: 27%;
+      right: 20%;
+      color: var(--red);
+      font-size: 48px;
+      transform: rotate(-14deg);
+      filter: drop-shadow(0 6px 8px #9d333322);
+    }
+
+    .destination {
+      position: absolute;
+      z-index: 2;
+      bottom: 23%;
+      left: 20%;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: white;
+      color: var(--red);
+      font-size: 22px;
+      box-shadow: 0 5px 18px #902a251a;
+    }
+
+    .visual-label {
+      position: absolute;
+      left: 20px;
+      bottom: 15px;
+      color: #95635d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+
+    section.content { padding: 66px 0; border-top: 1px solid var(--line); }
+    .section-kicker { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .2em; }
+    h2 { margin: 5px 0 10px; font-size: 30px; line-height: 1.4; }
+    .section-intro { margin: 0 0 26px; color: var(--muted); font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .card {
+      min-height: 220px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--white);
+    }
+
+    .card-number { color: var(--red); font-size: 11px; font-weight: 850; letter-spacing: .12em; }
+    .card h3 { margin: 10px 0 7px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card-visual { height: 70px; margin-top: 18px; padding: 13px 15px; border-radius: 5px; background: var(--red-soft); color: var(--red); font-size: 24px; }
+    .progress { height: 7px; margin-top: 13px; overflow: hidden; border-radius: 8px; background: #e8d5d1; }
+    .progress span { display: block; width: 68%; height: 100%; border-radius: 8px; background: var(--red); }
+    .goal-pills { display: flex; gap: 8px; margin-top: 18px; }
+    .goal-pills span { padding: 5px 10px; border: 1px solid #efd5d1; border-radius: 20px; background: #fff9f7; color: #8b4b45; font-size: 11px; }
+
+    /* アプリと動画へのリンクを大きなカードで表示 */
+    .links-section { padding: 0 0 58px; }
+    .link-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .link-card {
+      min-height: 220px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 8px 24px #63201b0b;
+    }
+
+    .link-card.app { color: #fff; border-color: var(--red); background: var(--red); }
+    .link-card.video { background: linear-gradient(145deg, #fff1f0, #fffaf6); }
+    .link-type { font-size: 10px; font-weight: 850; letter-spacing: .18em; opacity: .82; }
+    .link-card h2 { margin: 10px 0 6px; font-size: 23px; }
+    .link-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .link-card.app p { color: #ffe7e5; }
+    .link-url { display: block; margin: 0 0 18px; overflow-wrap: anywhere; font-size: 12px; }
+    .link-card.app .link-url { color: #fff; }
+    .link-card.video .link-url { color: var(--red-dark); }
+
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      color: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .link-card.app .link-button { color: var(--red); border-color: #fff; background: #fff; }
+    .link-card.video .link-button { color: #fff; border-color: var(--red); background: var(--red); }
+    .link-button:hover { transform: translateY(-2px); }
+
+    .link-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      margin-top: 17px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--red);
+      font-size: 19px;
+    }
+
+    .about { display: grid; grid-template-columns: .75fr 1.25fr; gap: 54px; align-items: start; }
+    .about-text { color: var(--muted); font-size: 14px; }
+    .about-text p { margin: 0 0 12px; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 34px, 560px); }
+      .nav { min-height: 62px; }
+      nav { gap: 14px; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 48px 0 58px; }
+      .visual { min-height: 290px; }
+      section.content { padding: 52px 0; }
+      .about { grid-template-columns: 1fr; gap: 12px; }
+      .link-cards { grid-template-columns: 1fr; }
+      .link-card { min-height: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .cards { grid-template-columns: 1fr; }
+      h2 { font-size: 26px; }
+      .card { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">AOI / VIBE CODING</a>
+      <nav aria-label="ページ内メニュー">
+        <a href="#features">アプリの工夫</a>
+        <a href="#about">制作について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">IDEAS INTO SAVINGS</div>
+        <h1>貯金を、<br><span>楽しみな旅</span>に。</h1>
+        <p class="hero-copy">Copilotを使ったバイブコーディングで、旅行ややりたいことに向けて楽しくお金を貯めるアプリを作りました。</p>
+        <div class="actions">
+          <a class="button" href="#links">アプリ・動画を見る <span>↓</span></a>
+          <a class="button outline" href="#features">アプリの工夫を見る <span>↓</span></a>
+        </div>
+      </div>
+
+      <div class="visual" role="img" aria-label="貯蓄の目標に向かって飛ぶ飛行機のイラスト">
+        <div class="route"></div>
+        <div class="destination">✦</div>
+        <div class="plane">✈</div>
+        <div class="visual-label">SAVE A LITTLE, GO A LOT</div>
+      </div>
+    </div>
+
+    <!-- アプリ本体と操作動画へのリンク -->
+    <section class="links-section" id="links" aria-label="アプリと操作動画">
+      <div class="link-cards">
+        <article class="link-card app">
+          <div class="link-type">OPEN THE APP</div>
+          <h2>貯蓄アプリを使ってみる</h2>
+          <p>目標を設定して、貯蓄の進み具合をチェック。</p>
+          <a class="link-url" href="https://aochan52.github.io/my-life-goals/" target="_blank" rel="noreferrer">aochan52.github.io/my-life-goals/</a>
+          <a class="link-button" href="https://aochan52.github.io/my-life-goals/" target="_blank" rel="noreferrer">アプリを開く <span>↗</span></a>
+        </article>
+
+        <article class="link-card video">
+          <div class="link-type">WATCH THE VIDEO</div>
+          <h2>操作動画を見る</h2>
+          <p>アプリの使い方を動画で紹介しています。</p>
+          <a class="link-url" href="https://youtu.be/0ntgpzQqxYs" target="_blank" rel="noreferrer">youtu.be/0ntgpzQqxYs</a>
+          <a class="link-button" href="https://youtu.be/0ntgpzQqxYs" target="_blank" rel="noreferrer"><span class="link-mark" aria-hidden="true">▶</span> YouTubeで再生 <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="content" id="features">
+      <div class="wrap">
+        <div class="section-kicker">APP FEATURES</div>
+        <h2>貯蓄が続く、2つの工夫。</h2>
+        <p class="section-intro">目標に近づく過程が見えるように、アプリの中に小さな仕掛けを入れました。</p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">FEATURE 01</div>
+            <h3>貯金額に合わせて飛行機が進む</h3>
+            <p>貯蓄額が増えると、画面上部の飛行機が目的地へ近づきます。目標を達成すると、飛行機がゴールに到着します。</p>
+            <div class="card-visual" aria-hidden="true">✈ <div class="progress"><span></span></div></div>
+          </article>
+
+          <article class="card">
+            <div class="card-number">FEATURE 02</div>
+            <h3>目標ごとに進み具合を確認</h3>
+            <p>複数の目標を登録できます。遠い目標と達成しやすい目標を分けて、それぞれの進捗を確認できます。</p>
+            <div class="goal-pills" aria-hidden="true"><span>旅行</span><span>ほしいもの</span><span>次の目標</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-number">FEATURE 03</div>
+            <h3>写真で目標をイメージ</h3>
+            <p>目標に写真を付けられるので、何のために貯めているのかを具体的に思い浮かべられます。</p>
+            <div class="card-visual" aria-hidden="true">▧　行きたい場所を思い浮かべる</div>
+          </article>
+
+          <article class="card">
+            <div class="card-number">SIMPLE TO START</div>
+            <h3>使い方はシンプル</h3>
+            <p>目標金額を決めて、貯めた金額を入力するだけ。日々の積み重ねを見える形にします。</p>
+            <div class="card-visual" aria-hidden="true">目標を決める　→　貯める　→　達成！</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="about">
+      <div class="wrap about">
+        <div>
+          <div class="section-kicker">ABOUT THIS PROJECT</div>
+          <h2>バイブコーディングで制作</h2>
+        </div>
+        <div class="about-text">
+          <p>今回はCopilotを使って、アイデアを形にする「バイブコーディング」に取り組みました。</p>
+          <p>旅行ややりたいことに向けて貯蓄したい人を想定し、目標金額と現在の貯蓄額を管理できるシンプルなアプリを制作しました。貯蓄の進捗を飛行機の動きで表すことで、目標に近づく楽しさを感じられるようにしています。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© AOI — VIBE CODING PROJECT</div></footer>
+</body>
+</html>
