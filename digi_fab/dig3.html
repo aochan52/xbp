@@ -1,247 +1,156 @@
-<!DOCTYPE html>
+          <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>観察記録 | AOI — MAKING LOG</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design for others</title>
 
-  <style>
-    :root {
-      --red: #c62835;
-      --red-dark: #8f1725;
-      --ink: #252321;
-      --muted: #77716d;
-      --paper: #fffdfa;
-      --line: #eee8e3;
-      --pink: #f9eeec;
-    }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    * {
-      box-sizing: border-box;
-    }
+        body {
+            margin: 0;
+            background: #fff5f4;
+            color: #342525;
+            font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+            line-height: 1.9;
+        }
 
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
-        "Noto Sans JP", sans-serif;
-      line-height: 1.9;
-    }
+        header {
+            background: linear-gradient(135deg, #760014, #d71932);
+            color: white;
+            padding: 70px 24px;
+            text-align: center;
+        }
 
-    .wrap {
-      width: min(1040px, calc(100% - 48px));
-      margin: 0 auto;
-    }
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 7vw, 76px);
+            letter-spacing: 0.04em;
+        }
 
-    header {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
+        header p {
+            margin: 12px 0 0;
+            letter-spacing: 0.2em;
+            font-size: 14px;
+        }
 
-    .brand {
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-decoration: none;
-    }
+        main {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
 
-    .brand span,
-    .eyebrow {
-      color: var(--red);
-    }
+        section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 24px rgba(120, 0, 20, 0.08);
+        }
 
-    .back-link {
-      color: var(--muted);
-      font-size: 12px;
-      text-decoration: none;
-    }
+        h2 {
+            color: #a50020;
+            border-left: 6px solid #cf1834;
+            padding-left: 14px;
+            margin-top: 0;
+        }
 
-    .back-link:hover {
-      color: var(--red);
-    }
+        p {
+            margin: 14px 0;
+        }
 
-    main {
-      padding: 64px 0 88px;
-    }
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0;
+        }
 
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-    }
+        .photos img {
+            width: calc(50% - 8px);
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+        }
 
-    h1 {
-      margin: 10px 0 8px;
-      font-size: clamp(36px, 6vw, 60px);
-      line-height: 1.3;
-      letter-spacing: 0.04em;
-    }
+        .photos .single {
+            width: min(100%, 420px);
+        }
 
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
+        footer {
+            background: #790019;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
 
-    .story {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 56px;
-      margin-top: 48px;
-      align-items: start;
-    }
+        @media (max-width: 600px) {
+            section {
+                padding: 20px;
+            }
 
-    h2 {
-      margin: 0 0 16px;
-      font-size: 21px;
-    }
-
-    .description p {
-      margin: 0 0 18px;
-      color: #5c5753;
-      font-size: 14px;
-    }
-
-    .nickname {
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .photo {
-      margin: 0;
-      padding: 10px;
-      background: var(--pink);
-    }
-
-    .photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .photo figcaption {
-      padding-top: 8px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .note {
-      margin-top: 48px;
-      padding: 24px;
-      border-left: 3px solid var(--red);
-      background: #fbf6f2;
-      color: #5c5753;
-      font-size: 14px;
-    }
-
-    .back-button {
-      display: inline-block;
-      margin-top: 48px;
-      padding: 12px 18px;
-      color: white;
-      background: var(--red);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .back-button:hover {
-      background: var(--red-dark);
-    }
-
-    footer {
-      padding: 26px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-    }
-
-    @media (max-width: 700px) {
-      .wrap {
-        width: calc(100% - 36px);
-      }
-
-      main {
-        padding: 44px 0 64px;
-      }
-
-      .story {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        margin-top: 36px;
-      }
-    }
-  </style>
+            .photos img {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <header class="wrap">
-    <a class="brand" href="../index.html">
-      <span>AOI</span> / MAKING LOG
-    </a>
-    <a class="back-link" href="../index.html#works">作品一覧へ戻る ↗</a>
-  </header>
+    <header>
+        <h1>Design for others</h1>
+        <p>他者のためのデザイン</p>
+    </header>
 
-  <main class="wrap">
-    <div class="eyebrow">DESIGN EXERCISE / OBSERVATION</div>
-    <h1>観察記録</h1>
-    <p class="lead">いつもの行動から、その人の習慣やこだわりを考える。</p>
+    <main>
+        <section>
+            <p>今回は、観察で作成したスケッチを基に、他者のためのデザインを考えました。</p>
+        </section>
 
-    <div class="story">
-      <section class="description">
-        <h2>今回の観察対象</h2>
+        <section>
+            <h2>スケッチ</h2>
 
-        <p>
-          今回、私が観察の対象としたのは、アルバイト先のカフェに毎日来店するお客様です。
-          ここでは「<span class="nickname">コーヒーゼリーおじさん</span>」と呼ぶことにします。
-        </p>
+            <div class="photos">
+                <img class="single" src="./images/IMG_1632.jpeg" alt="観察した人物のスケッチ">
+            </div>
 
-        <p>
-          このお客様は、毎朝8時ごろに来店します。カフェですが飲み物は注文せず、
-          コーヒーゼリーと水を一杯頼んで帰る、という行動を繰り返しています。
-        </p>
+            <p>このスケッチは私のバイト先で観察することのできた、通称「コーヒーゼリーおじさん」です。</p>
+            <p>彼は毎日同じ時間に来店し、毎回コーヒーゼリーを注文します。面白いのは彼の服装です。注文する商品は同じですが、服装は毎回違います。</p>
+            <p>そこで、彼はルーティーンの中でもオリジナリティーを出したいのではないかと考えました。</p>
 
-        <p>
-          観察を続けると、毎日同じ時刻に来店し、同じ商品を注文し、
-          ほとんど同じ席に座ることが分かりました。
-          仕事前にコーヒーゼリーを食べることが、日々の楽しみになっているのかもしれません。
-        </p>
+            <div class="photos">
+                <img class="single" src="./images/IMG_2684.jpeg" alt="デザインの観察資料">
+            </div>
+        </section>
 
-        <p>
-          特に気になったのは服装です。毎日同じ時刻に来店し、出勤しているように見えますが、
-          スーツではなく、おしゃれな服装をしています。
-          今回は服装に注目して観察し、スケッチしました。
-        </p>
+        <section>
+            <h2>服装決めサイコロ</h2>
 
-        <div class="note">
-          観察を通して、繰り返される行動や服装から、
-          その人らしさや日々の習慣について考えました。
-        </div>
-      </section>
+            <p>今回作ったのは、服装を決めるためのサイコロです。サイコロを振るというルーティーンの中で、服は毎回変わるというオリジナリティーを出すことができます。</p>
 
-      <figure class="photo">
-        <img
-          src="./images/IMG_1632.jpeg"
-          alt="観察対象の服装を描いたスケッチ"
-        >
-        <figcaption>観察した服装のスケッチ</figcaption>
-      </figure>
-    </div>
+            <div class="photos">
+                <img src="./images/IMG_2685.jpeg" alt="服装決めサイコロの作品写真">
+                <img src="./images/IMG_2682.jpeg" alt="サイコロの別角度">
+            </div>
 
-    <a class="back-button" href="../index.html#works">
-      ← 作品一覧に戻る
-    </a>
-  </main>
+            <p>アクリルにトップスの種類をプリントし、サイコロの形に組み立てました。</p>
 
-  <footer>
-    <div class="wrap">© AOI — MAKING LOG</div>
-  </footer>
+            <h2>制作の振り返り</h2>
+
+            <p>「ニット」の面を表裏反対に組み立ててしまいました。また、「オリジナル」の面がシンプルすぎて、自分で好きな服を選ぶという意味が伝わりにくくなってしまいました。</p>
+
+            <div class="photos">
+                <img src="./images/IMG_2680.jpeg" alt="ニットの面">
+                <img src="./images/IMG_2681.jpeg" alt="オリジナルの面">
+            </div>
+        </section>
+    </main>
+
+    <footer>© Design for others</footer>
 </body>
 </html>
